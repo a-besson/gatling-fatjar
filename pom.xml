@@ -25,6 +25,7 @@
     <scala-library.version>2.13.18</scala-library.version>
     <logback.version>1.5.32</logback.version>
     <jackson.version>2.18.11</jackson.version>
+    <brotli4j.version>1.24.0</brotli4j.version>
 
     <!-- maven plugins versions -->
     <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
@@ -56,6 +57,14 @@
         <groupId>io.netty</groupId>
         <artifactId>netty-bom</artifactId>
         <version>${netty-bom.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- CVE-2026-111497 (GHSA-x524-jrqf-vwq6): Brotli decoder bundled in the native-* jars. -->
+      <dependency>
+        <groupId>com.aayushatharva.brotli4j</groupId>
+        <artifactId>brotli4j-bom</artifactId>
+        <version>${brotli4j.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
